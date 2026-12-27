@@ -71,7 +71,7 @@ class OAuthCallbackActivity : FragmentActivity() {
                 }
             }
         } catch (error: Exception) {
-            vault.deletePendingOAuth()
+            vault.clearPendingOAuth()
             "Ошибка OAuth: ${error.message?.take(180) ?: "не удалось завершить авторизацию"}"
         } finally {
             vault.clearPendingOAuth()

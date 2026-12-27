@@ -168,20 +168,24 @@ fun LuminaMailApp(appLocked: androidx.compose.runtime.MutableState<Boolean>, loc
                 "Новое письмо" -> ComposeScreen(Modifier.padding(padding), draftTo, draftSubject, draftBody,
                     onDraftConsumed = { draftTo = ""; draftSubject = ""; draftBody = "" })
                 "Аккаунты" -> AccountsScreen(Modifier.padding(padding))
-                else -> if (selectedTab.startsWith("Письмо:")) MailDetailScreen(
-                    selectedTab.removePrefix("Письмо:"), Modifier.padding(padding),
-                    onReply = { sender, subject ->
-                        draftTo = sender.substringAfter('<', sender).substringBefore('>').takeIf { it.contains('@') } ?: sender
-                        draftSubject = if (subject.startsWith("Re:", true)) subject else "Re: $subject"
-                        draftBody = "\\n\\n---\\nОтвет на письмо"
-                        selectedTab = "Новое письмо"
-                    },
-                    onForward = { subject, body ->
-                        draftSubject = if (subject.startsWith("Fwd:", true)) subject else "Fwd: $subject"
-                        draftBody = "\\n\\n--- Пересланное сообщение ---\\n$body"
-                        selectedTab = "Новое письмо"
-                    })
-                    else -> InboxScreen(selectedTab, fg, dark, Modifier.padding(padding), onOpenMessage = { selectedTab = "Письмо:$it" })
+                else -> if (selectedTab.startsWith("Письмо:")) {
+                    MailDetailScreen(
+                        selectedTab.removePrefix("Письмо:"), Modifier.padding(padding),
+                        onReply = { sender, subject ->
+                            draftTo = sender.substringAfter('<', sender).substringBefore('>').takeIf { it.contains('@') } ?: sender
+                            draftSubject = if (subject.startsWith("Re:", true)) subject else "Re: $subject"
+                            draftBody = "\\n\\n---\\nОтвет на письмо"
+                            selectedTab = "Новое письмо"
+                        },
+                        onForward = { subject, body ->
+                            draftSubject = if (subject.startsWith("Fwd:", true)) subject else "Fwd: $subject"
+                            draftBody = "\\n\\n--- Пересланное сообщение ---\\n$body"
+                            selectedTab = "Новое письмо"
+                        }
+                    )
+                } else {
+                    InboxScreen(selectedTab, fg, dark, Modifier.padding(padding), onOpenMessage = { selectedTab = "Письмо:$it" })
+                }
             }
         }
         if (appLocked.value) {
