@@ -1,0 +1,63 @@
+name: Android CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android 35 platform and build tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Validate Android resources, manifest and release metadata
+        working-directory: LuminaMail-Android
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, xml.etree.ElementTree as ET
+          root = pathlib.Path('.')
+          files = list((root / 'app/src/main').rglob('*.xml'))
+          for path in files: ET.parse(path)
+          manifest = ET.parse(root / 'app/src/main/AndroidManifest.xml').getroot()
+          android = '{http://schemas.android.com/apk/res/android}'
+          assert manifest.find('application') is not None
+          gradle = (root / 'app/build.gradle.kts').read_text()
+          assert 'applicationId = "com.skleo.luminamail"' in gradle
+          assert 'versionCode = 33' in gradle
+          assert 'versionName = "1.0.0-alpha24"' in gradle
+          forbidden = ['local.properties', 'google-services.json', 'key.properties']
+          found = [str(p) for name in forbidden for p in root.rglob(name) if '.gradle' not in p.parts and 'build' not in p.parts]
+          assert not found, f'Local secrets/config must not be committed: {found}'
+          assert not list(root.rglob('*.jks')) and not list(root.rglob('*.keystore'))
+          print(f'Validated {len(files)} Android XML resources, manifest, app ID, version and secret-file policy')
+          PY
+      - name: Verify Gradle configuration
+        working-directory: LuminaMail-Android
+        run: gradle --no-daemon tasks --all
+      - name: Build and test debug APK
+        working-directory: LuminaMail-Android
+        run: gradle --no-daemon clean testDebugUnitTest assembleDebug
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LuminaMail-debug
+          path: LuminaMail-Android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
