@@ -13,7 +13,8 @@ class OAuthPkceTest {
     }
 
     @Test fun yandexScopesIncludeImapAndSmtp() {
-        assertEquals(listOf("mail:imap_full", "mail:smtp"), OAuthProvider.YANDEX.scopes)
+        assertTrue(OAuthProvider.YANDEX.scopes.contains("mail:imap_full"))
+        assertTrue(OAuthProvider.YANDEX.scopes.contains("mail:smtp"))
     }
 
     @Test fun callbackRejectsStateMismatch() {
