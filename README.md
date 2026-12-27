@@ -1,3 +1,5 @@
+![LuminaMail Aurora Essence banner](assets/luminamail-banner.svg)
+
 # ✉️ LuminaMail
 
 <p align="center">
