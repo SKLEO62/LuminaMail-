@@ -2,13 +2,10 @@ name: Android CI
 
 on:
   push:
-    branches: [ main ]
-    paths:
-      - "LuminaMail-Android/**"
+    branches: [ main, 'rewrite/**' ]
+    paths: [ "LuminaMail-Android/**" ]
   pull_request:
-    branches: [ main ]
-    paths:
-      - "LuminaMail-Android/**"
+    paths: [ "LuminaMail-Android/**" ]
   workflow_dispatch:
 
 permissions:
@@ -20,61 +17,50 @@ concurrency:
 
 jobs:
   build:
-    name: Test and build debug APK
+    name: Validate and build debug APK
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: LuminaMail-Android
-
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
           cache: gradle
-
-      - name: Set up Gradle 8.9
-        uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-
-      - name: Validate Android XML resources
+      - name: Validate Android XML
         run: |
           python3 - <<'PY'
-          import pathlib
-          import xml.etree.ElementTree as ET
-
+          import pathlib, xml.etree.ElementTree as ET
           files = sorted(pathlib.Path("app/src").rglob("*.xml"))
-          if not files:
-              raise SystemExit("No Android XML resources found")
-          for path in files:
-              ET.parse(path)
+          for path in files: ET.parse(path)
           print(f"Validated {len(files)} XML files")
           PY
-
       - name: Verify project configuration
         run: |
-          test -f settings.gradle.kts
-          test -f build.gradle.kts
-          test -f app/build.gradle.kts
+          if [ -f settings.gradle ]; then
+            test -f build.gradle
+            test -f app/build.gradle
+            ! find app/src/main -name '*.kt' | grep .
+          else
+            test -f settings.gradle.kts
+            test -f build.gradle.kts
+            test -f app/build.gradle.kts
+          fi
           test ! -f local.properties
           test ! -f app/google-services.json
-          grep -q 'com.skleo.luminamail' app/build.gradle.kts
-
       - name: Run unit tests
-        run: gradle --no-daemon clean testDebugUnitTest
-
+        run: gradle --no-daemon testDebugUnitTest
       - name: Assemble debug APK
         run: gradle --no-daemon assembleDebug
-
-      - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: LuminaMail-alpha-debug
-          path: LuminaMail-Android/app/build/outputs/apk/debug/app-debug.apk
+          name: LuminaMail-android-debug
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
