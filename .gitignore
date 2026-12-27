@@ -1,15 +1,28 @@
-*.iml
+# Gradle / Android Studio
 .gradle/
 .idea/
+*.iml
 local.properties
-.DS_Store
-/build
-*/build
-/captures/
+**/build/
+captures/
 .externalNativeBuild/
 .cxx/
+
+# Android outputs
 *.apk
 *.aab
+
+# Signing material and local secrets
 *.jks
 *.keystore
+key.properties
+secrets.properties
+.env
+.env.*
+!.env.example
 google-services.json
+service-account*.json
+
+# OS noise
+.DS_Store
+Thumbs.db
