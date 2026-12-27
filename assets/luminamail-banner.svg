@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">LuminaMail — Aurora Essence</title>
+  <desc id="desc">A lavender and ice-blue aurora over a dark pearl background, with a luminous envelope emblem.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111326"/>
+      <stop offset=".52" stop-color="#242044"/>
+      <stop offset="1" stop-color="#102b3b"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bca7ff" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#8ee7f5" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#e9d8ff" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="mail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f2ff"/>
+      <stop offset="1" stop-color="#b9a7f5"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+  <path d="M-40 220C140 40 270 70 430 170S720 300 920 110s260-100 340-40v300H-40Z" fill="url(#aurora)" opacity=".55" filter="url(#glow)"/>
+  <path d="M-20 240C150 80 290 95 450 180s300 130 470-30 240-110 320-50" fill="none" stroke="#c7b5ff" stroke-width="3" opacity=".65"/>
+  <path d="M-20 275C180 120 310 150 470 220s300 95 460-40 230-80 300-30" fill="none" stroke="#8ee7f5" stroke-width="2" opacity=".55"/>
+  <g transform="translate(860 78)">
+    <circle cx="130" cy="105" r="95" fill="#b9a7f5" opacity=".13" filter="url(#glow)"/>
+    <rect x="50" y="52" width="160" height="112" rx="22" fill="url(#mail)" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+    <path d="m56 66 74 61 74-61" fill="none" stroke="#7660b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="130" cy="142" r="17" fill="#7e68c5"/>
+    <path d="M130 131c-10-12-24 2 0 20 24-18 10-32 0-20Z" fill="#f7efff"/>
+  </g>
+  <text x="78" y="142" fill="#f7f3ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="-2">LuminaMail</text>
+  <text x="82" y="190" fill="#cfc5f5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" letter-spacing="3">AURORA ESSENCE</text>
+  <text x="82" y="252" fill="#d8eefa" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19">A calmer home for all your mail.</text>
+</svg>
