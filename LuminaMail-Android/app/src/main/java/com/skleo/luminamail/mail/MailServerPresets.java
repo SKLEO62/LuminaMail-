@@ -1,0 +1,3 @@
+package com.skleo.luminamail.mail;
+import com.skleo.luminamail.data.MailAccount;
+public final class MailServerPresets { private MailServerPresets(){} public static MailAccount gmail(String id,String email,String name){return new MailAccount(id,email,name,"Gmail","imap.gmail.com",993,true,"smtp.gmail.com",465,true);} public static MailAccount yandex(String id,String email,String name){return new MailAccount(id,email,name,"Yandex","imap.yandex.com",993,true,"smtp.yandex.com",465,true);} public static MailAccount outlook(String id,String email,String name){return new MailAccount(id,email,name,"Outlook","outlook.office365.com",993,true,"smtp.office365.com",587,true);} }
