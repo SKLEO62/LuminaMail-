@@ -20,7 +20,7 @@ enum class OAuthProvider(
     YANDEX(
         "https://oauth.yandex.com/authorize",
         "https://oauth.yandex.com/token",
-        listOf("mail:imap_full", "mail:smtp", "login:email", "login:info")
+        listOf("mail:imap_full", "mail:smtp")
     )
 }
 
