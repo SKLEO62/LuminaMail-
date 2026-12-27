@@ -7,6 +7,11 @@ plugins {
 android {
     namespace = "com.skleo.luminamail"
     compileSdk = 35
+    packaging {
+        resources {
+            excludes += setOf("META-INF/NOTICE.md", "META-INF/LICENSE.md")
+        }
+    }
     defaultConfig {
         applicationId = "com.skleo.luminamail"
         minSdk = 26
