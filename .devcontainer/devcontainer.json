@@ -1,0 +1,22 @@
+{
+  "name": "LuminaMail Android (Java + XML)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "redhat.java",
+        "vscjava.vscode-gradle"
+      ],
+      "settings": {
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "files.trimTrailingWhitespace": true
+      }
+    }
+  },
+  "forwardPorts": [],
+  "postCreateCommand": "cd LuminaMail-Android && gradle --version",
+  "remoteUser": "vscode"
+}
